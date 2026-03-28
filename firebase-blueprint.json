@@ -1,0 +1,104 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user profile information, preferences, and emergency contacts.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the user."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address of the user."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Mobile phone number of the user."
+        },
+        "isEmailVerified": {
+          "type": "boolean",
+          "description": "Whether the email address has been verified."
+        },
+        "isPhoneVerified": {
+          "type": "boolean",
+          "description": "Whether the phone number has been verified."
+        },
+        "pendingEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Email address awaiting verification."
+        },
+        "pendingPhone": {
+          "type": "string",
+          "description": "Phone number awaiting verification."
+        },
+        "defaultEmergencyType": {
+          "type": "string",
+          "enum": ["Police", "Medical", "Fire"],
+          "description": "The user's default emergency type preference."
+        },
+        "emergencyContacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "phone": { "type": "string" }
+            },
+            "required": ["name", "phone"]
+          },
+          "description": "List of emergency contacts (up to 3)."
+        }
+      },
+      "required": ["uid", "name", "email", "phone", "defaultEmergencyType", "emergencyContacts"]
+    },
+    "SOSEvent": {
+      "title": "SOS Event",
+      "description": "Stores information about an SOS event triggered by a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "emergencyType": { "type": "string", "enum": ["Police", "Medical", "Fire"] },
+        "timestamp": { "type": "number" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "latitude": { "type": "number" },
+            "longitude": { "type": "number" },
+            "timestamp": { "type": "number" }
+          },
+          "required": ["latitude", "longitude", "timestamp"]
+        },
+        "channelsUsed": {
+          "type": "object",
+          "properties": {
+            "call": { "type": "boolean" },
+            "nearbyUsers": { "type": "boolean" },
+            "contacts": { "type": "boolean" }
+          },
+          "required": ["call", "nearbyUsers", "contacts"]
+        },
+        "status": { "type": "string", "enum": ["active", "resolved"] }
+      },
+      "required": ["id", "userId", "emergencyType", "timestamp", "location", "channelsUsed", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{uid}": {
+      "schema": "UserProfile",
+      "description": "Collection of user profiles indexed by their UID."
+    },
+    "/sos_events/{eventId}": {
+      "schema": "SOSEvent",
+      "description": "Collection of SOS events triggered by users."
+    }
+  }
+}

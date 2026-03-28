@@ -1,0 +1,8 @@
+{
+  "name": "HelpOra",
+  "description": "Emergency SOS app for instant help. Notifies nearby users and emergency contacts with one click.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ]
+}
